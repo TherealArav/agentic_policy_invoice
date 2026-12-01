@@ -1,0 +1,408 @@
+[
+  {
+    "file": "01_dewa_compliant.md",
+    "title": "Compliant DEWA utility bill",
+    "expected": "completed",
+    "reasons": [
+      "Auto-approved: all checks pass"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "DEWA (Dubai Electricity and Water Authority)",
+      "vendor_trn": "100123456789012",
+      "invoice_number": "DEWA-2026-118402",
+      "subtotal": 2000.0,
+      "tax_amount": 100.0,
+      "total_amount": 2100.0,
+      "line_items": [
+        {
+          "description": "Electricity consumption - 4,250 kWh",
+          "quantity": 1.0,
+          "unit_price": 1615.0,
+          "total": 1615.0
+        },
+        {
+          "description": "Water consumption - 38 m3",
+          "quantity": 1.0,
+          "unit_price": 296.4,
+          "total": 296.4
+        },
+        {
+          "description": "Sewerage charges",
+          "quantity": 1.0,
+          "unit_price": 88.6,
+          "total": 88.6
+        }
+      ]
+    }
+  },
+  {
+    "file": "02_etisalat_compliant.md",
+    "title": "Compliant Etisalat telecom bill",
+    "expected": "completed",
+    "reasons": [
+      "Auto-approved: all checks pass"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Etisalat",
+      "vendor_trn": "100987654321012",
+      "invoice_number": "ETI-2026-1103",
+      "subtotal": 2049.0,
+      "tax_amount": 102.45,
+      "total_amount": 2151.45,
+      "line_items": [
+        {
+          "description": "Business Fibre 1 Gbps - monthly",
+          "quantity": 1.0,
+          "unit_price": 899.0,
+          "total": 899.0
+        },
+        {
+          "description": "Mobile Business Plan 50GB",
+          "quantity": 6.0,
+          "unit_price": 175.0,
+          "total": 1050.0
+        },
+        {
+          "description": "Static IP address",
+          "quantity": 2.0,
+          "unit_price": 50.0,
+          "total": 100.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "03_emirates_post_rounding.md",
+    "title": "Compliant, VAT rounded to the nearest fils",
+    "expected": "completed",
+    "reasons": [
+      "Auto-approved: VAT 3.305 printed as 3.31 is within the 0.05 AED tolerance"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Emirates Post",
+      "vendor_trn": "100246813579024",
+      "invoice_number": "EP-77120",
+      "subtotal": 66.1,
+      "tax_amount": 3.31,
+      "total_amount": 69.41,
+      "line_items": [
+        {
+          "description": "Registered mail - local",
+          "quantity": 3.0,
+          "unit_price": 12.35,
+          "total": 37.05
+        },
+        {
+          "description": "Courier envelope - GCC",
+          "quantity": 7.0,
+          "unit_price": 4.15,
+          "total": 29.05
+        }
+      ]
+    }
+  },
+  {
+    "file": "04_careem_multi_line.md",
+    "title": "Compliant multi-line logistics invoice",
+    "expected": "completed",
+    "reasons": [
+      "Auto-approved: all checks pass"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Careem Logistics",
+      "vendor_trn": "100369258147036",
+      "invoice_number": "CRM-LOG-50931",
+      "subtotal": 1483.75,
+      "tax_amount": 74.19,
+      "total_amount": 1557.94,
+      "line_items": [
+        {
+          "description": "Same-day delivery - Dubai",
+          "quantity": 42.0,
+          "unit_price": 18.5,
+          "total": 777.0
+        },
+        {
+          "description": "Next-day delivery - Abu Dhabi",
+          "quantity": 15.0,
+          "unit_price": 27.0,
+          "total": 405.0
+        },
+        {
+          "description": "Bulky item surcharge",
+          "quantity": 4.0,
+          "unit_price": 35.0,
+          "total": 140.0
+        },
+        {
+          "description": "Cash-on-delivery handling",
+          "quantity": 20.0,
+          "unit_price": 3.25,
+          "total": 65.0
+        },
+        {
+          "description": "Fuel surcharge",
+          "quantity": 1.0,
+          "unit_price": 96.75,
+          "total": 96.75
+        }
+      ]
+    }
+  },
+  {
+    "file": "05_unregistered_vendor.md",
+    "title": "Vendor not in the ERP allowlist",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Unregistered vendor 'Apex Gulf Consulting FZ-LLC'"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Apex Gulf Consulting FZ-LLC",
+      "vendor_trn": "100777888999000",
+      "invoice_number": "AGC-INV-0042",
+      "subtotal": 20350.0,
+      "tax_amount": 1017.5,
+      "total_amount": 21367.5,
+      "line_items": [
+        {
+          "description": "Strategy consulting - October",
+          "quantity": 40.0,
+          "unit_price": 450.0,
+          "total": 18000.0
+        },
+        {
+          "description": "Travel and accommodation",
+          "quantity": 1.0,
+          "unit_price": 2350.0,
+          "total": 2350.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "06_lookalike_vendor.md",
+    "title": "Look-alike name that contains 'dewa'",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Unregistered vendor 'Dewan Utilities Trading LLC'"
+    ],
+    "note": "Before the allowlist fix, this name was auto-approved because it contains 'dewa'.",
+    "extracted_data": {
+      "vendor_name": "Dewan Utilities Trading LLC",
+      "vendor_trn": "100111222333444",
+      "invoice_number": "DUT-2026-311",
+      "subtotal": 1147.0,
+      "tax_amount": 57.35,
+      "total_amount": 1204.35,
+      "line_items": [
+        {
+          "description": "Electrical maintenance visit",
+          "quantity": 2.0,
+          "unit_price": 380.0,
+          "total": 760.0
+        },
+        {
+          "description": "Replacement circuit breakers",
+          "quantity": 6.0,
+          "unit_price": 64.5,
+          "total": 387.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "07_invalid_trn.md",
+    "title": "Approved vendor, TRN does not start with 100",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Invalid TRN format '200987654321012'"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Etisalat",
+      "vendor_trn": "200987654321012",
+      "invoice_number": "ETI-2026-1187",
+      "subtotal": 997.0,
+      "tax_amount": 49.85,
+      "total_amount": 1046.85,
+      "line_items": [
+        {
+          "description": "Business Fibre 500 Mbps - monthly",
+          "quantity": 1.0,
+          "unit_price": 649.0,
+          "total": 649.0
+        },
+        {
+          "description": "Cloud PBX seats",
+          "quantity": 12.0,
+          "unit_price": 29.0,
+          "total": 348.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "08_math_mismatch.md",
+    "title": "Subtotal does not equal the sum of the line items",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Math mismatch (Items sum: 1265.80, Subtotal: 1365.80)"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "DEWA (Dubai Electricity and Water Authority)",
+      "vendor_trn": "100123456789012",
+      "invoice_number": "DEWA-2026-118977",
+      "subtotal": 1365.8,
+      "tax_amount": 68.29,
+      "total_amount": 1434.09,
+      "line_items": [
+        {
+          "description": "Electricity consumption - 2,900 kWh",
+          "quantity": 1.0,
+          "unit_price": 1102.0,
+          "total": 1102.0
+        },
+        {
+          "description": "Water consumption - 21 m3",
+          "quantity": 1.0,
+          "unit_price": 163.8,
+          "total": 163.8
+        }
+      ]
+    }
+  },
+  {
+    "file": "09_vat_overcharged.md",
+    "title": "VAT charged at 10% instead of 5%",
+    "expected": "paused_for_review",
+    "reasons": [
+      "VAT mismatch (Expected 5%: 33.75, Got: 67.50)"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Careem Logistics",
+      "vendor_trn": "100369258147036",
+      "invoice_number": "CRM-LOG-51200",
+      "subtotal": 675.0,
+      "tax_amount": 67.5,
+      "total_amount": 742.5,
+      "line_items": [
+        {
+          "description": "Same-day delivery - Dubai",
+          "quantity": 30.0,
+          "unit_price": 18.5,
+          "total": 555.0
+        },
+        {
+          "description": "Return pickups",
+          "quantity": 10.0,
+          "unit_price": 12.0,
+          "total": 120.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "10_total_mismatch.md",
+    "title": "Grand total does not equal subtotal + VAT",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Total mismatch (Subtotal + Tax: 1344.00, Got: 1434.00)"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Emirates Post",
+      "vendor_trn": "100246813579024",
+      "invoice_number": "EP-77391",
+      "subtotal": 1280.0,
+      "tax_amount": 64.0,
+      "total_amount": 1434.0,
+      "line_items": [
+        {
+          "description": "PO Box annual rental - business",
+          "quantity": 1.0,
+          "unit_price": 1100.0,
+          "total": 1100.0
+        },
+        {
+          "description": "Parcel lockers - monthly",
+          "quantity": 3.0,
+          "unit_price": 60.0,
+          "total": 180.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "11_line_item_mismatch.md",
+    "title": "One line's amount is not quantity x unit price",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Line item mismatch 'Mobile Business Plan 100GB' (Qty x Price: 1800.00, Got: 1850.00)"
+    ],
+    "note": "Subtotal is the correct sum (2000.00), so only the per-line check fires. Gemini may report the subtotal or line amount differently; see the README.",
+    "extracted_data": {
+      "vendor_name": "Etisalat",
+      "vendor_trn": "100987654321012",
+      "invoice_number": "ETI-2026-1215",
+      "subtotal": 2000.0,
+      "tax_amount": 100.0,
+      "total_amount": 2100.0,
+      "line_items": [
+        {
+          "description": "Mobile Business Plan 100GB",
+          "quantity": 8.0,
+          "unit_price": 225.0,
+          "total": 1850.0
+        },
+        {
+          "description": "Device protection add-on",
+          "quantity": 8.0,
+          "unit_price": 25.0,
+          "total": 200.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "12_multiple_violations.md",
+    "title": "Everything wrong at once",
+    "expected": "paused_for_review",
+    "reasons": [
+      "Unregistered vendor 'Nova Desert Supplies Est.'",
+      "Invalid TRN format '99988877'",
+      "Math mismatch (Items sum: 1730.00, Subtotal: 1830.00)",
+      "VAT mismatch (Expected 5%: 91.50, Got: 183.00)",
+      "Total mismatch (Subtotal + Tax: 2013.00, Got: 1913.00)"
+    ],
+    "note": "",
+    "extracted_data": {
+      "vendor_name": "Nova Desert Supplies Est.",
+      "vendor_trn": "99988877",
+      "invoice_number": "NDS-0099",
+      "subtotal": 1830.0,
+      "tax_amount": 183.0,
+      "total_amount": 1913.0,
+      "line_items": [
+        {
+          "description": "Office water dispensers",
+          "quantity": 4.0,
+          "unit_price": 320.0,
+          "total": 1280.0
+        },
+        {
+          "description": "Bottled water - 5 gal",
+          "quantity": 60.0,
+          "unit_price": 7.5,
+          "total": 450.0
+        }
+      ]
+    }
+  }
+]
