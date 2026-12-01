@@ -83,8 +83,12 @@ async def extract_entities_node(state: AgentState) -> AgentState:
 
     run_traceable(response)
 
-    # Parse the response into the InvoiceData model and store it in state
-    extracted_obj: InvoiceData = response.parsed
+    # Parse the response into the InvoiceData model and store it in state.
+    # parsed is None when the model returns blocked/invalid output; the validator
+    # then fails safe ("Extraction failed.") and routes the invoice to human review.
+    extracted_obj: InvoiceData | None = response.parsed
+    if extracted_obj is None:
+        return {"extracted_data": None}
     return {"extracted_data": extracted_obj.model_dump()}
 
 # Define the conditional routing function based on validation results
@@ -95,13 +99,10 @@ def route_after_validation(state: AgentState):
     
     return "erp_submission"
 
-# Validate the vendor information and determine if human review is needed
+# Final node: push the approved invoice to the (mock) ERP
 def erp_submission_node(state: AgentState):
-    """The final node that pushes data to the real ERP. We pause BEFORE this if flagged."""
+    """Submits to the ERP. Flagged invoices only reach this after a human approves them."""
     existing_msg = state.get("routing_message", "")
-    if "Manual Override" in existing_msg:
-        return {"routing_message": f"{existing_msg} -> Successfully submitted to ERP."}
-    
     return {"routing_message": f"{existing_msg} -> Successfully submitted to ERP."}
 
 # Define a dummy node for human review. The graph will pause before executing this node.
