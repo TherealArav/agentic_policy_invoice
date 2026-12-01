@@ -93,8 +93,9 @@
 			});
 
 			if (!response.ok) {
-				const err = await response.json();
-				throw new Error(err.detail || 'Failed to submit review decision.');
+				// Error bodies aren't always JSON (e.g. a proxy 502), so don't let parsing throw
+				const err = await response.json().catch(() => ({}));
+				throw new Error(err.detail || `Review failed (HTTP ${response.status}).`);
 			}
 
 			const updated = await response.json();
@@ -265,6 +266,8 @@
 									LangGraph Paused — Human Review Required
 								{:else if reviewStatus === 'rejected'}
 									Invoice Rejected & Blocked from ERP
+								{:else if reviewStatus === 'approved_and_submitted'}
+									Manually Approved by AP Reviewer & Submitted
 								{:else}
 									Automated Verification Passed & Submitted
 								{/if}

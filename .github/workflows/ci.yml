@@ -1,6 +1,63 @@
-- name: Run Deterministic Unit Tests
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  unit-tests:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Sync Locked Dependencies
+        run: uv sync --frozen
+
+      - name: Run Unit and API Tests
         env:
-          PYTHONPATH: .
           GOOGLE_API_KEY: "ci-mock-key-not-called"
-          GEMINI_API_KEY: "ci-mock-key-not-called"  # <--- Add this line!
+          GEMINI_API_KEY: "ci-mock-key-not-called"
         run: uv run pytest -v
+
+  frontend-check:
+    name: Frontend type check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install Locked Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Svelte Type Check
+        run: pnpm run check
