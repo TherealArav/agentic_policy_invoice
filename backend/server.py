@@ -1,7 +1,7 @@
+import logging
 import os
-import shutil
+import tempfile
 import uuid
-import logging, tempfile
 from typing import Literal
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -134,7 +134,7 @@ async def review_invoice(request: Request, thread_id: uuid.UUID, payload: Review
         return {
             "status": "rejected",
             "thread_id": str(thread_id),
-            **_public_state(...),
+            **_public_state(updated_snapshot.values),
         }
 
     # Path B: Human Approves the Invoice -> Resume Graph Execution
@@ -153,5 +153,5 @@ async def review_invoice(request: Request, thread_id: uuid.UUID, payload: Review
     return {
         "status": "approved_and_submitted",
         "thread_id": str(thread_id),
-        **_public_state(...),
+        **_public_state(final_state),
     }
