@@ -213,4 +213,10 @@ PYTHONPATH=. uv run pytest -v
 - **Strict Deserialization Hardening (`CVE-2026-28277` Mitigation):** Enforces `os.environ["LANGGRAPH_STRICT_MSGPACK"] = "true"` prior to initializing `AsyncSqliteSaver`, locking down msgpack checkpoint deserialization to known-safe types and preventing arbitrary code execution.
 - **Zero-Trust Validation:** Even if the LLM extracts a valid-looking invoice schema, the system defaults to `needs_review = True` unless the vendor, 15-digit UAE TRN, line-item subtotal math, and 5% VAT calculations all pass strictly in Python.
 - **Idempotent HITL State Transitions:** The `/api/review/{thread_id}` endpoint inspects `snapshot.next` before applying state updates, preventing duplicate approvals or race-condition submissions.
-- **Race-Condition-Free Ephemeral Files:** Uploaded PDFs are prefixed with `temp_{thread_id}_` to prevent concurrent filename collisions and are unlinked inside a `finally` block immediately after graph execution.
+- **Hardened Uploads & Ephemeral Files:** Uploads must carry a `%PDF-` signature and stay under 10 MB. They are streamed to a server-generated `tempfile` path (never built from the client filename) and unlinked inside a `finally` block immediately after graph execution.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
