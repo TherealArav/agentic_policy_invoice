@@ -3,6 +3,8 @@
 Docling and Gemini are replaced with fakes, so these run offline without API keys.
 """
 import os
+import subprocess
+import sys
 import uuid
 from types import SimpleNamespace
 
@@ -11,6 +13,8 @@ from types import SimpleNamespace
 os.environ.setdefault("GOOGLE_API_KEY", "test-key-not-called")
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
+# Match production: server.py sets this too, but main.py is imported first below.
+os.environ["LANGGRAPH_STRICT_MSGPACK"] = "true"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -167,3 +171,17 @@ def test_review_malformed_thread_id_422(api):
 @pytest.mark.parametrize(("needs_review", "expected"), [(True, "human_review"), (False, "erp_submission")])
 def test_route_after_validation(needs_review, expected):
     assert main.route_after_validation({"needs_review": needs_review}) == expected
+
+
+def test_server_enables_strict_msgpack():
+    # Needs a fresh interpreter: LangGraph reads the variable only once, at import time
+    env = {k: v for k, v in os.environ.items() if k != "LANGGRAPH_STRICT_MSGPACK"}
+    code = (
+        "import server; from langgraph.checkpoint.serde import _msgpack; "
+        "assert _msgpack.STRICT_MSGPACK_ENABLED"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=os.path.dirname(server.__file__), env=env, capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr

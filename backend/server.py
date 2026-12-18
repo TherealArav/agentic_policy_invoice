@@ -1,5 +1,10 @@
-import logging
 import os
+
+# LangGraph reads this once, when it is first imported, so it must be set before
+# any langgraph import (including the one inside main.py).
+os.environ["LANGGRAPH_STRICT_MSGPACK"] = "true"
+
+import logging
 import tempfile
 import uuid
 from typing import Literal
@@ -11,8 +16,6 @@ from contextlib import asynccontextmanager
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from main import builder
 
-# Lock down msgpack deserialization before initializing the SQLite checkpointer
-os.environ["LANGGRAPH_STRICT_MSGPACK"] = "true"
 DB_PATH = os.getenv("CHECKPOINT_DB_PATH", "checkpoints.sqlite")
 
 logger = logging.getLogger(__name__)
