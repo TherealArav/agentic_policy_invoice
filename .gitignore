@@ -39,3 +39,5 @@ Thumbs.db
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+# Windows download markers created when copying files into WSL
+*:Zone.Identifier
